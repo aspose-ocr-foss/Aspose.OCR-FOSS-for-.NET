@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net48;net8.0;net9.0;net10.0</TargetFrameworks>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Deterministic>true</Deterministic>
+    <AssemblyName>Aspose.Ocr.FOSS</AssemblyName>
+    <RootNamespace>Aspose.OCR</RootNamespace>
+
+    <PackageId>Aspose.Ocr.FOSS</PackageId>
+    <Version>26.10.0</Version>
+    <Title>Aspose.Ocr.FOSS for .NET</Title>
+    <Product>Aspose.Ocr.FOSS for .NET</Product>
+    <Authors>Aspose.Ocr</Authors>
+    <Company>Aspose Pty Ltd</Company>
+    <Copyright>Copyright © 2026 Aspose</Copyright>
+    <Description>Aspose.Ocr.FOSS is an open-source .NET library for detecting and recognizing text in images and PDF documents programmatically, without requiring external OCR software or services.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageProjectUrl>https://github.com/aspose-ocr-foss/Aspose.Ocr-FOSS-for-.NET</PackageProjectUrl>
+    <PackageReleaseNotes>https://github.com/aspose-ocr-foss/Aspose.Ocr-FOSS-for-.NET/releases/tag/V$(Version)</PackageReleaseNotes>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/aspose-ocr-foss/Aspose.Ocr-FOSS-for-.NET.git</RepositoryUrl>
+    <PackageTags>aspose;ocr;image;pdf;recognition</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\docs\LICENSE.txt" Pack="true" PackagePath="license\" />
+    <None Include="..\docs\media\icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\*.onnx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspose.PDF.FOSS" Version="26.10.0" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.22.1" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0' Or '$(TargetFramework)' == 'net48'">
+    <!-- Overrides Aspose.PDF.FOSS 26.10.0's vulnerable transitive 8.0.1 version. -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="8.0.2" />
+  </ItemGroup>
+
+</Project>
+

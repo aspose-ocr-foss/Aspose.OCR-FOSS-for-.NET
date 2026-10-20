@@ -1,0 +1,53 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+
+jobs:
+  build:
+    # System.Drawing.Common is Windows-only on modern .NET targets.
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+
+      - name: Restore
+        run: dotnet restore Aspose.Ocr.Foss.sln
+
+      - name: Build
+        run: dotnet build Aspose.Ocr.Foss.sln --configuration Release --no-restore
+
+      # Run OCR tests sequentially to keep ONNX Runtime memory usage within
+      # the limits of a GitHub-hosted Windows runner.
+      - name: Test .NET Framework 4.8
+        run: dotnet test tests/Aspose.Ocr.Foss.Tests.csproj --configuration Release --framework net48 --no-build --no-restore --logger "console;verbosity=minimal"
+
+      - name: Test .NET 8
+        run: dotnet test tests/Aspose.Ocr.Foss.Tests.csproj --configuration Release --framework net8.0 --no-build --no-restore --logger "console;verbosity=minimal"
+
+      - name: Test .NET 9
+        run: dotnet test tests/Aspose.Ocr.Foss.Tests.csproj --configuration Release --framework net9.0 --no-build --no-restore --logger "console;verbosity=minimal"
+
+      - name: Test .NET 10
+        run: dotnet test tests/Aspose.Ocr.Foss.Tests.csproj --configuration Release --framework net10.0 --no-build --no-restore --logger "console;verbosity=minimal"
