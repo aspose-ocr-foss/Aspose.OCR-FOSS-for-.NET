@@ -110,7 +110,14 @@ public class AsposeOcr
         var copy = new Bitmap(source.Width, source.Height, PixelFormat.Format24bppRgb);
         using Graphics graphics = Graphics.FromImage(copy);
         graphics.Clear(System.Drawing.Color.White);
-        graphics.DrawImageUnscaled(source, 0, 0);
+        graphics.DrawImage(
+            source,
+            new System.Drawing.Rectangle(0, 0, copy.Width, copy.Height),
+            0,
+            0,
+            source.Width,
+            source.Height,
+            GraphicsUnit.Pixel);
         return copy;
     }
 }

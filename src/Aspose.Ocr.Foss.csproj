@@ -8,23 +8,23 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Deterministic>true</Deterministic>
-    <AssemblyName>Aspose.Ocr.FOSS</AssemblyName>
+    <AssemblyName>Aspose.OCR.FOSS</AssemblyName>
     <RootNamespace>Aspose.OCR</RootNamespace>
 
-    <PackageId>Aspose.Ocr.FOSS</PackageId>
+    <PackageId>Aspose.OCR.FOSS</PackageId>
     <Version>26.10.0</Version>
-    <Title>Aspose.Ocr.FOSS for .NET</Title>
-    <Product>Aspose.Ocr.FOSS for .NET</Product>
-    <Authors>Aspose.Ocr</Authors>
+    <Title>Aspose.OCR.FOSS for .NET</Title>
+    <Product>Aspose.OCR.FOSS for .NET</Product>
+    <Authors>Aspose.OCR</Authors>
     <Company>Aspose Pty Ltd</Company>
     <Copyright>Copyright © 2026 Aspose</Copyright>
-    <Description>Aspose.Ocr.FOSS is an open-source .NET library for detecting and recognizing text in images and PDF documents programmatically, without requiring external OCR software or services.</Description>
+    <Description>Aspose.OCR.FOSS is an open-source .NET library for detecting and recognizing text in images and PDF documents programmatically, without requiring external OCR software or services.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
-    <PackageProjectUrl>https://github.com/aspose-ocr-foss/Aspose.Ocr-FOSS-for-.NET</PackageProjectUrl>
-    <PackageReleaseNotes>https://github.com/aspose-ocr-foss/Aspose.Ocr-FOSS-for-.NET/releases/tag/V$(Version)</PackageReleaseNotes>
+    <PackageProjectUrl>https://github.com/aspose-ocr-foss/Aspose.OCR-FOSS-for-.NET</PackageProjectUrl>
+    <PackageReleaseNotes>https://github.com/aspose-ocr-foss/Aspose.OCR-FOSS-for-.NET/releases/tag/V$(Version)</PackageReleaseNotes>
     <RepositoryType>git</RepositoryType>
-    <RepositoryUrl>https://github.com/aspose-ocr-foss/Aspose.Ocr-FOSS-for-.NET.git</RepositoryUrl>
+    <RepositoryUrl>https://github.com/aspose-ocr-foss/Aspose.OCR-FOSS-for-.NET.git</RepositoryUrl>
     <PackageTags>aspose;ocr;image;pdf;recognition</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>

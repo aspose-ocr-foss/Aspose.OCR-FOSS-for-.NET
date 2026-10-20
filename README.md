@@ -1,10 +1,10 @@
-# Aspose.Ocr.FOSS for .NET
+# Aspose.OCR.FOSS for .NET
 
-[![NuGet version](https://img.shields.io/nuget/v/Aspose.Ocr.FOSS.svg)](https://www.nuget.org/packages/Aspose.Ocr.FOSS/) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![.NET](https://img.shields.io/badge/.NET-netstandard2.0%20%7C%20net48%20%7C%20net8%2B-blue.svg)](src/Aspose.Ocr.Foss.csproj)
+[![NuGet version](https://img.shields.io/nuget/v/Aspose.OCR.FOSS.svg)](https://www.nuget.org/packages/Aspose.OCR.FOSS/) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![.NET](https://img.shields.io/badge/.NET-netstandard2.0%20%7C%20net48%20%7C%20net8%2B-blue.svg)](src/Aspose.Ocr.Foss.csproj)
 
-[![Aspose.Ocr.FOSS for .NET](https://raw.githubusercontent.com/aspose-ocr-foss/Aspose.Ocr-FOSS-for-.NET/main/docs/media/banner-readme.png)](https://products.aspose.com/ocr/net/)
+[![Aspose.OCR.FOSS for .NET](https://raw.githubusercontent.com/aspose-ocr-foss/Aspose.OCR-FOSS-for-.NET/main/docs/media/banner-readme.png)](https://products.aspose.com/ocr/net/)
 
-Aspose.Ocr.FOSS for .NET is a free, open-source OCR library for .NET Framework 4.8,
+Aspose.OCR.FOSS for .NET is a free, open-source OCR library for .NET Framework 4.8,
 .NET Standard 2.0, and .NET 8+. It detects text lines in raster images and PDF documents,
 recognizes Latin-script text, and returns both the recognized text and the pixel coordinates of
 every detected line. The detection, refinement, and recognition models are embedded in the
@@ -57,16 +57,16 @@ flowchart LR
 ## Installation
 
 The NuGet package ID is
-[`Aspose.Ocr.FOSS`](https://www.nuget.org/packages/Aspose.Ocr.FOSS/):
+[`Aspose.OCR.FOSS`](https://www.nuget.org/packages/Aspose.OCR.FOSS/):
 
 ```bash
-dotnet add package Aspose.Ocr.FOSS --version 26.10.0
+dotnet add package Aspose.OCR.FOSS --version 26.10.0
 ```
 
 Or add a `<PackageReference>`:
 
 ```xml
-<PackageReference Include="Aspose.Ocr.FOSS" Version="26.10.0" />
+<PackageReference Include="Aspose.OCR.FOSS" Version="26.10.0" />
 ```
 
 The package ships builds for **netstandard2.0, net48, net8.0, net9.0, and net10.0**. Building all
@@ -330,7 +330,7 @@ Create the NuGet package:
 dotnet pack src/Aspose.Ocr.Foss.csproj -c Release --no-build -o artifacts/packages
 ```
 
-This creates `Aspose.Ocr.FOSS.26.10.0.nupkg` in `artifacts/packages`.
+This creates `Aspose.OCR.FOSS.26.10.0.nupkg` in `artifacts/packages`.
 
 ## License
 

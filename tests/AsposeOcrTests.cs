@@ -132,8 +132,8 @@ public sealed class AsposeOcrTests
         _output.WriteLine("Levenshtein distance: {0}", levenshteinDistance);
 
         Assert.True(
-            levenshteinDistance <= 180,
-            $"Expected Levenshtein distance <= 180, actual: {levenshteinDistance}.");
+          levenshteinDistance <= 180,
+          $"Expected Levenshtein distance <= 180, actual: {levenshteinDistance}.");
 
 #if DEBUG
         foreach (string debugImagePath in DrawRecognitionRectangles(
@@ -220,7 +220,23 @@ public sealed class AsposeOcrTests
         RecognitionResult recognitionResult,
         string outputPath)
     {
-        using Graphics graphics = Graphics.FromImage(image);
+        // Indexed images cannot be used as a Graphics drawing surface. Render
+        // the source onto a writable RGB bitmap without allowing DPI metadata
+        // to change its pixel dimensions.
+        using var annotated = new Bitmap(
+            image.Width,
+            image.Height,
+            PixelFormat.Format24bppRgb);
+        using Graphics graphics = Graphics.FromImage(annotated);
+        graphics.Clear(System.Drawing.Color.White);
+        graphics.DrawImage(
+            image,
+            new System.Drawing.Rectangle(0, 0, annotated.Width, annotated.Height),
+            0,
+            0,
+            image.Width,
+            image.Height,
+            GraphicsUnit.Pixel);
         using var pen = new Pen(System.Drawing.Color.Red, 1);
 
         foreach (RecognitionResult.LinesResult line in
@@ -229,7 +245,7 @@ public sealed class AsposeOcrTests
             graphics.DrawRectangle(pen, line.Line);
         }
 
-        image.Save(outputPath, ImageFormat.Png);
+        annotated.Save(outputPath, ImageFormat.Png);
     }
 #endif
 

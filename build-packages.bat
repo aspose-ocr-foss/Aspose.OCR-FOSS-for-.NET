@@ -16,7 +16,7 @@ if errorlevel 1 (
 )
 
 echo ============================================================
-echo  Building Aspose.Ocr.FOSS for .NET %PACKAGE_VERSION%
+echo  Building Aspose.OCR.FOSS for .NET %PACKAGE_VERSION%
 echo ============================================================
 echo.
 
@@ -37,11 +37,11 @@ if errorlevel 1 goto :failed
 echo.
 echo [4/4] Creating the NuGet package...
 if not exist "%OUTPUT_DIRECTORY%" mkdir "%OUTPUT_DIRECTORY%"
-if exist "%OUTPUT_DIRECTORY%\Aspose.Ocr.FOSS.%PACKAGE_VERSION%.snupkg" del /q "%OUTPUT_DIRECTORY%\Aspose.Ocr.FOSS.%PACKAGE_VERSION%.snupkg"
+if exist "%OUTPUT_DIRECTORY%\Aspose.OCR.FOSS.%PACKAGE_VERSION%.snupkg" del /q "%OUTPUT_DIRECTORY%\Aspose.OCR.FOSS.%PACKAGE_VERSION%.snupkg"
 dotnet pack "%PROJECT%" --configuration Release --no-build --no-restore --output "%OUTPUT_DIRECTORY%" -p:PackageVersion=%PACKAGE_VERSION%
 if errorlevel 1 goto :failed
 
-if not exist "%OUTPUT_DIRECTORY%\Aspose.Ocr.FOSS.%PACKAGE_VERSION%.nupkg" (
+if not exist "%OUTPUT_DIRECTORY%\Aspose.OCR.FOSS.%PACKAGE_VERSION%.nupkg" (
     echo [ERROR] The expected NuGet package was not created.
     goto :failed
 )
@@ -52,7 +52,7 @@ echo  Build completed successfully.
 echo  Packages: %OUTPUT_DIRECTORY%
 echo ============================================================
 echo.
-dir /b "%OUTPUT_DIRECTORY%\Aspose.Ocr.FOSS.%PACKAGE_VERSION%.nupkg"
+dir /b "%OUTPUT_DIRECTORY%\Aspose.OCR.FOSS.%PACKAGE_VERSION%.nupkg"
 echo.
 
 if /i not "%~1"=="--no-pause" pause
