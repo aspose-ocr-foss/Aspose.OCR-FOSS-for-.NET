@@ -2,7 +2,7 @@
 
 [![NuGet version](https://img.shields.io/nuget/v/Aspose.OCR.FOSS.svg)](https://www.nuget.org/packages/Aspose.OCR.FOSS/) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![.NET](https://img.shields.io/badge/.NET-netstandard2.0%20%7C%20net48%20%7C%20net8%2B-blue.svg)](src/Aspose.Ocr.Foss.csproj)
 
-[![Aspose.OCR.FOSS for .NET](https://raw.githubusercontent.com/aspose-ocr-foss/Aspose.OCR-FOSS-for-.NET/main/docs/media/banner-readme.png)](https://products.aspose.com/ocr/net/)
+[![Aspose.OCR.FOSS for .NET](https://products.aspose.org/media/ocr/net/banner-readme.png)](https://products.aspose.org/ocr/net/)
 
 Aspose.OCR.FOSS for .NET is a free, open-source OCR library for .NET Framework 4.8,
 .NET Standard 2.0, and .NET 8+. It detects text lines in raster images and PDF documents,
@@ -28,14 +28,27 @@ assembly and run locally through ONNX Runtime.
 ## At a Glance
 
 ```mermaid
-flowchart LR
-    image[Raster image] --> detector[Text-line detection]
-    pdf[PDF document] --> render[Render pages at 150 DPI]
-    render --> detector
-    detector --> refine[Region refinement]
-    refine --> boxes[Line rectangles]
-    boxes --> recognize[Latin text recognition]
-    recognize --> output[Text and pixel coordinates]
+%%{init: {"flowchart": {"useMaxWidth": true}}}%%
+flowchart TD
+  subgraph StartingPoints["Starting Points"]
+    direction TB
+    s1["Raster image"]
+    s2["PDF"]
+  end
+  PRODUCT["Aspose.OCR.FOSS for .NET"]
+  subgraph Capabilities["Core Capabilities"]
+    direction TB
+    c1["Recognize a single image or every page of a PDF"]
+    c2["Detect text-line regions with embedded ONNX models"]
+    c3["Recognize Latin-script text with diacritical characters"]
+    c4["Return structured results for each detected row"]
+    c5["Run entirely on the local CPU"]
+  end
+  subgraph Outputs["Outputs"]
+    direction TB
+    o1["Plain text<br/>(with per-line pixel coordinates)"]
+  end
+  StartingPoints --> PRODUCT --> Capabilities --> Outputs
 ```
 
 ## Key Capabilities
@@ -86,12 +99,12 @@ dotnet build src/Aspose.Ocr.Foss.csproj -c Release
 
 ### Required Package Dependencies
 
-| Package | Version | Purpose |
-|---|---:|---|
-| `Aspose.PDF.FOSS` | 26.10.0 | Opens PDF documents and renders pages for OCR. |
-| `System.Drawing.Common` | 8.0.0 | Loads, crops, resizes, and reads raster image pixels. |
-| `Microsoft.ML.OnnxRuntime` | 1.22.1 | Runs the embedded detection, refinement, and recognition models on the CPU. |
-| `System.Security.Cryptography.Pkcs` | 8.0.2 | Overrides an older transitive version on netstandard2.0 and net48. |
+- `Aspose.PDF.FOSS` >=26.10.0 — opens PDF documents and renders pages for OCR.
+- `System.Drawing.Common` >=8.0.0 — loads, crops, resizes, and reads raster image pixels.
+- `Microsoft.ML.OnnxRuntime` >=1.22.1 — runs the embedded detection, refinement, and recognition
+  models on the CPU.
+- `System.Security.Cryptography.Pkcs` >=8.0.2 — overrides an older transitive version on
+  `netstandard2.0` and `net48` only.
 
 ### Native and System Requirements
 
@@ -221,7 +234,13 @@ and PDF pages themselves are processed sequentially.
 
 ## API Reference
 
-The public API deliberately remains small.
+The public API deliberately remains small — `AsposeOcr` is the entry point every integration
+starts from.
+
+<details>
+<summary>View the Full API Surface</summary>
+
+### Core API
 
 | Type | Description |
 |---|---|
@@ -229,11 +248,10 @@ The public API deliberately remains small.
 | `OcrInput` | Disposable input container for image or PDF file paths. |
 | `OcrOutput` | Ordered list of recognition results. |
 | `RecognitionResult` | Recognized page text and line-level results. |
-| `RecognitionResult.LinesResult` | Text and pixel rectangle for one detected line. |
+| `LinesResult` | Text and pixel rectangle for one detected line. |
 | `InputType` | Selects `SingleImage` or `PDF` input. |
 
-<details>
-<summary>View Detailed Member Reference</summary>
+#### Detailed Member Reference
 
 ### `AsposeOcr`
 
@@ -256,31 +274,35 @@ The public API deliberately remains small.
 
 ### `RecognitionResult`
 
-- `RecognitionText` — all non-empty recognized lines joined with line breaks.
-- `RecognitionLinesResult` — ordered line text and rectangles.
+- `RecognitionText` holds all non-empty recognized lines joined with line breaks.
+- `RecognitionLinesResult` holds the ordered line text and rectangles.
 
-### `RecognitionResult.LinesResult`
+### `LinesResult`
 
-- `TextInLine` — recognized text for one detected line.
-- `Line` — `System.Drawing.Rectangle` in source-image pixels.
+- `TextInLine` holds the recognized text for one detected line.
+- `Line` holds a `System.Drawing.Rectangle` in source-image pixels.
 
 ### `InputType`
 
-- `SingleImage` — one raster image per source path.
-- `PDF` — every page of each source PDF.
+- `SingleImage` selects one raster image per source path.
+- `PDF` selects every page of each source PDF.
 
 </details>
 
 ## Documentation & Resources
 
+- **[Full API reference](https://reference.aspose.org/ocr/net/)** — the complete, browsable
+  reference for all 6 public types (the API Reference section above covers the essentials).
 - [`src/`](src/) — library source code, ONNX integration, and embedded models.
 - [`tests/`](tests/) — xUnit validation and end-to-end OCR tests with sample documents.
 - [`Aspose.Ocr.Foss.sln`](Aspose.Ocr.Foss.sln) — solution for Visual Studio and the .NET CLI.
-- [`LICENSE`](LICENSE) — MIT license text.
+- Found a bug or have a feature request?
+  [Open an issue](https://github.com/aspose-ocr-foss/Aspose.OCR-FOSS-for-.NET/issues) on GitHub.
 
 ## Scope and Limitations
 
-- The public API is intentionally compact and may evolve as recognition capabilities are extended.
+- The public API is intentionally compact and may evolve as recognition capabilities are
+  extended.
 - Recognition supports Latin-script text and the diacritical characters present in the embedded
   recognition alphabet. There is no runtime language-selection API.
 - Inputs are limited to raster images supported by `System.Drawing.Common` and PDF documents.
@@ -294,12 +316,21 @@ The public API deliberately remains small.
 - Automatic page rotation, deskewing, color inversion, and user-configurable preprocessing are not
   implemented.
 - GPU execution is not configured; inference uses the CPU execution provider.
-- There is no dedicated input-level multithreading API. A single call processes files and PDF pages
-  sequentially, although ONNX Runtime parallelizes operations inside each inference session.
+- There is no dedicated input-level multithreading API. A single call processes files and PDF
+  pages sequentially, although ONNX Runtime parallelizes operations inside each inference
+  session.
 - The NuGet package is large because the three models are embedded into every target-framework
   assembly.
 
+These limitations apply only to Aspose.OCR.FOSS for .NET — they don't carry over to
+[Aspose.OCR for .NET — Enterprise Edition](https://products.aspose.com/ocr/net/), which adds
+multi-language recognition, configurable rendering resolution, GPU execution, searchable PDF
+output, and the full commercial feature set.
+
 ## Development and Testing
+
+Continuous integration runs the same restore/build/test matrix on every push, defined in
+[`.github/workflows/build.yml`](.github/workflows/build.yml).
 
 On Windows, run the complete restore, build, test, and package workflow by double-clicking
 `build-packages.bat` or from a terminal:
