@@ -7,7 +7,8 @@
 Aspose.OCR.FOSS for .NET is a free, open-source OCR library for .NET Framework 4.8,
 .NET Standard 2.0, and .NET 8+. It detects text lines in raster images and PDF documents,
 recognizes Latin-script text, and returns both the recognized text and the pixel coordinates of
-every detected line. The detection, refinement, and recognition models are embedded in the
+every detected line that contains recognized text. The detection, refinement, and recognition
+models are embedded in the
 assembly and run locally through ONNX Runtime.
 
 ## Navigation
@@ -41,7 +42,7 @@ flowchart TD
     c1["Recognize a single image or every page of a PDF"]
     c2["Detect text-line regions with embedded ONNX models"]
     c3["Recognize Latin-script text with diacritical characters"]
-    c4["Return structured results for each detected row"]
+    c4["Return structured results for each recognized row"]
     c5["Run entirely on the local CPU"]
   end
   subgraph Outputs["Outputs"]
@@ -120,7 +121,7 @@ required when tests are executed with `dotnet test`.
 
 ## Quick Start
 
-Recognize a PDF and print every detected line with its coordinates:
+Recognize a PDF and print each recognized line with its coordinates:
 
 ```csharp
 using Aspose.OCR;
@@ -222,8 +223,9 @@ foreach (RecognitionResult.LinesResult line in result.RecognitionLinesResult)
    breadth-first flood fill, dilated, fitted with a minimum-area rectangle, scaled back to source
    coordinates, and reduced to non-nested axis-aligned line rectangles.
 6. **Line recognition** — each detected rectangle is padded by two pixels, cropped, resized to fit
-   a 1200×32 white canvas while preserving its aspect ratio, converted to an NHWC grayscale tensor,
-   and passed to the recognition model.
+   a 1200×32 white canvas, converted to an NHWC grayscale tensor, and passed to the recognition
+   model. A crop up to 37.5 times wider than it is tall keeps its aspect ratio; a wider crop is
+   squeezed horizontally to 1200 pixels.
 7. **CTC decoding** — greedy CTC decoding collapses repeated classes, removes the blank class, and
    maps the remaining classes to the model's Latin alphabet.
 8. **Result assembly** — recognized lines are paired with their source-image rectangles and joined
@@ -248,7 +250,7 @@ starts from.
 | `OcrInput` | Disposable input container for image or PDF file paths. |
 | `OcrOutput` | Ordered list of recognition results. |
 | `RecognitionResult` | Recognized page text and line-level results. |
-| `LinesResult` | Text and pixel rectangle for one detected line. |
+| `LinesResult` | Text and pixel rectangle for one recognized line; a type nested in `RecognitionResult` (written `RecognitionResult.LinesResult` in code). |
 | `InputType` | Selects `SingleImage` or `PDF` input. |
 
 #### Detailed Member Reference
@@ -256,15 +258,22 @@ starts from.
 ### `AsposeOcr`
 
 - `Recognize(OcrInput input) -> OcrOutput`
-  - Returns one result per source image or PDF page.
+  - Returns one result per source image or PDF page; an empty container returns an empty
+    `OcrOutput`.
   - Throws `ArgumentNullException` for a null input.
   - Throws `FileNotFoundException` when a source file does not exist.
   - Throws `NotSupportedException` for an unsupported input type.
+  - Throws `InvalidPdfFileFormatException` (a type from `Aspose.PDF.FOSS`) when the PDF library
+    cannot open a file as a PDF, for example because of an invalid header, and `ArgumentException`
+    when a PDF is passed as `SingleImage`. A truncated or partly damaged PDF may throw the same
+    exception, may be recovered, or may return fewer pages, even none, without an error,
+    depending on the damage.
 
 ### `OcrInput`
 
 - `OcrInput(InputType type)` — creates an input container for one source type.
-- `Add(string fullPath)` — adds a relative or absolute file path.
+- `Add(string fullPath)` — adds a relative or absolute file path; throws `ArgumentException` for a
+  blank path.
 - `Dispose()` — clears all paths held by the container.
 
 ### `OcrOutput`
@@ -275,11 +284,12 @@ starts from.
 ### `RecognitionResult`
 
 - `RecognitionText` holds all non-empty recognized lines joined with line breaks.
-- `RecognitionLinesResult` holds the ordered line text and rectangles.
+- `RecognitionLinesResult` holds the line text and rectangles in detection order, roughly top to
+  bottom; no reading-order sort is applied.
 
 ### `LinesResult`
 
-- `TextInLine` holds the recognized text for one detected line.
+- `TextInLine` holds the recognized text for one recognized line.
 - `Line` holds a `System.Drawing.Rectangle` in source-image pixels.
 
 ### `InputType`
@@ -329,8 +339,9 @@ output, and the full commercial feature set.
 
 ## Development and Testing
 
-Continuous integration runs the same restore/build/test matrix on every push, defined in
-[`.github/workflows/build.yml`](.github/workflows/build.yml).
+Continuous integration builds the solution and runs the tests on net48, net8.0, net9.0, and
+net10.0 for pushes to `main`, pull requests to `main`, and manual runs, defined in
+[`.github/workflows/build.yml`](.github/workflows/build.yml). It does not run the package step.
 
 On Windows, run the complete restore, build, test, and package workflow by double-clicking
 `build-packages.bat` or from a terminal:
